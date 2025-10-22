@@ -1,0 +1,230 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <div class="container">
+        <h1>Multiplication Table Generator</h1>
+        <div class="input-section">
+            <div class="input-group">
+                <label for="number1">Starting Number</label>
+                <input type="number" name="number1" id="num1" min="1" placeholder="From..." />
+            </div>
+            <div class="input-group">
+                <label for="number2">Ending Number</label>
+                <input type="number" name="number2" id="num2" min="1" placeholder="To..." />
+            </div>
+            <button class="gen" onclick="showTable()">Generate</button>
+        </div>
+        <div id="display" class="tables-container"></div>
+        <button class="Refresh" onclick="restartGame()">Refresh</button>
+    </div>
+
+</body>
+</html>
+<script>
+  function showTable() {
+    let input1 = Number(document.getElementById('num1'));
+    let input2 = Number(document.getElementById('num2'));
+     let display = document.getElementById('display');
+
+     display.innerHTML ='';
+
+     for (let num = input1; num <= input2 ; num++) {
+        // let tableHTML = 
+     }
+  }
+</script> -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiplication Table Generator</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #eef2f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      height: 90vh;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .input-section {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      gap: 15px;
+    }
+
+    .input-group {
+      flex: 1;
+      min-width: 45%;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      color: #444;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #5563DE;
+    }
+
+    button {
+      background: #5563DE;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #3742b0;
+    }
+
+    .tables-container {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 15px;
+      overflow-y: auto;
+      padding-right: 5px;
+      flex-grow: 1;
+      border-top: 1px solid #ddd;
+    }
+
+    .tables-container::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .tables-container::-webkit-scrollbar-thumb {
+      background: #bbb;
+      border-radius: 5px;
+    }
+
+    .table-box {
+      background: #f5f7ff;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .table-box h2 {
+      color: #5563DE;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .table-box p {
+      margin: 3px 0;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .Refresh {
+      margin-top: 15px;
+      background: #ff6b6b;
+    }
+
+    .Refresh:hover {
+      background: #d94a4a;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Multiplication Table Generator</h1>
+    <div class="input-section">
+      <div class="input-group">
+        <label for="number1">Starting Number</label>
+        <input type="number" name="number1" id="num1" min="1" placeholder="From..." />
+      </div>
+      <div class="input-group">
+        <label for="number2">Ending Number</label>
+        <input type="number" name="number2" id="num2" min="1" placeholder="To..." />
+      </div>
+      <button class="gen" onclick="generate()">Generate Tables</button>
+    </div>
+
+    <div id="display" class="tables-container"></div>
+    <button class="Refresh" onclick="restartGame()">Refresh</button>
+  </div>
+
+  <script>
+    function generate() {
+      let input1 = Number(document.getElementById('num1').value);
+      let input2 = Number(document.getElementById('num2').value);
+      let display = document.getElementById('display');
+
+      if (!input1 || !input2) {
+        alert("⚠️ Please enter both starting and ending numbers.");
+        return;
+      }
+      if (input1 > input2) {
+        alert("⚠️ Starting number cannot be greater than ending number.");
+        return;
+      }
+
+      display.innerHTML = '';
+
+      for (let num = input1; num <= input2; num++) {
+        let tableHTML = `<div class="table-box"><h2>Table ${num}</h2>`;
+        for (let i = 1; i <= 12; i++) {
+          tableHTML += `<p>${num} × ${i} = ${num * i}</p>`;
+        }
+        tableHTML += `</div>`;
+        display.innerHTML += tableHTML;
+      }
+    }
+
+    function restartGame() {
+      document.getElementById('display').innerHTML = '';
+      document.getElementById('num1').value = '';
+      document.getElementById('num2').value = '';
+    }
+  </script>
+</body>
+
+</html>
